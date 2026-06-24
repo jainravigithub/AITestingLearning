@@ -1,0 +1,62 @@
+{
+  "auth": [
+    {
+      "id": "TC_AUTH_001",
+      "username": "admin",
+      "password": "password123",
+      "expectedStatus": 200,
+      "expectToken": true
+    },
+    {
+      "id": "TC_AUTH_002",
+      "username": "invaliduser",
+      "password": "password123",
+      "expectedStatus": 200,
+      "expectToken": false
+    },
+    {
+      "id": "TC_AUTH_003",
+      "username": "admin",
+      "password": "wrongpassword",
+      "expectedStatus": 200,
+      "expectToken": false
+    },
+    {
+      "id": "TC_AUTH_004",
+      "password": "password123",
+      "expectedStatus": 200,
+      "expectToken": false
+    },
+    {
+      "id": "TC_AUTH_005",
+      "username": "admin",
+      "expectedStatus": 200,
+      "expectToken": false
+    }
+  ],
+  "bookingSearch": [
+    {
+      "id": "TC_BOOKING_IDS_002",
+      "queryName": "firstname",
+      "queryValue": "sally",
+      "expectedStatus": 200
+    },
+    {
+      "id": "TC_BOOKING_IDS_003",
+      "queryName": "lastname",
+      "queryValue": "Brown",
+      "expectedStatus": 200
+    }
+  ],
+  "createBookingPayload": {
+    "firstname": "Jim",
+    "lastname": "Brown",
+    "totalprice": 111,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2025-09-01",
+      "checkout": "2025-09-10"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}

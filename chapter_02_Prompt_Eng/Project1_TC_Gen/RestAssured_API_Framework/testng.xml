@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="RestBookerAPISuite" verbose="1" parallel="false">
+  <test name="Booking API Tests">
+    <classes>
+      <class name="com.qa.restbooker.BookingApiTests"/>
+    </classes>
+  </test>
+</suite>
