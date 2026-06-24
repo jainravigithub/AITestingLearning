@@ -1,0 +1,24 @@
+Test Case ID,Summary,Description,Preconditions,Test Steps,Expected Result,Actual Result,Status,Priority,Severity,Test Type,Environment,Labels
+TC_001,Create booking with valid data,Verify a new booking can be created using valid input data,"API server is available","1. Send POST request to /booking with valid booking data
+2. Verify response status and payload","HTTP 200; Response contains bookingid","",Not Executed,Critical,Blocker,Functional,QA,api;regression
+TC_002,Create booking with missing required fields,Verify API rejects booking creation when firstname is missing,"API server is available","1. Send POST request to /booking with missing firstname
+2. Verify response status and error message","HTTP 400; Error indicates missing required field","",Not Executed,High,Major,Negative,QA,api;regression
+TC_003,Create booking with invalid data type,Verify API rejects invalid totalprice data type,"API server is available","1. Send POST request to /booking with totalprice as string
+2. Verify response status and error message","HTTP 400; Error indicates invalid data type","",Not Executed,High,Major,Boundary,QA,api;regression
+TC_004,Retrieve booking by valid booking ID,Verify booking details can be retrieved using valid booking ID,"API server is available and a valid booking exists","1. Create booking
+2. Send GET request to /booking/{bookingid}
+3. Verify response body","HTTP 200; Response contains booking details","",Not Executed,Critical,Blocker,Functional,QA,api;smoke
+TC_005,Retrieve booking with invalid booking ID,Verify API returns not found for invalid booking ID,"API server is available","1. Send GET request to /booking/999999
+2. Verify response status","HTTP 404; Booking not found message","",Not Executed,Medium,Minor,Negative,QA,api;regression
+TC_006,Update booking with authentication,Verify booking can be updated with valid auth token,"API server is available and auth token is generated","1. Generate auth token
+2. Create booking
+3. Send PUT request to /booking/{bookingid} with updated data","HTTP 200; Booking data is updated","",Not Executed,Critical,Blocker,Functional,QA,api;smoke
+TC_007,Update booking without authentication token,Verify API rejects update without auth token,"API server is available","1. Create booking
+2. Send PUT request to /booking/{bookingid} without auth token","HTTP 401 or 403; Unauthorized error","",Not Executed,High,Major,Negative,QA,api;regression
+TC_008,Delete booking with authentication,Verify booking can be deleted with valid auth token,"API server is available and auth token is generated","1. Generate auth token
+2. Create booking
+3. Send DELETE request to /booking/{bookingid}","HTTP 200 or 201; Booking is deleted","",Not Executed,Critical,Blocker,Functional,QA,api;smoke
+TC_009,Generate auth token with valid credentials,Verify auth token generation succeeds with valid credentials,"API server is available","1. Send POST request to /auth with valid credentials
+2. Verify response contains token","HTTP 200; Response contains token","",Not Executed,Critical,Blocker,Functional,QA,authentication;smoke
+TC_010,Generate auth token with invalid credentials,Verify auth token generation fails with invalid credentials,"API server is available","1. Send POST request to /auth with invalid credentials
+2. Verify response status and error","HTTP 401 or 400; Authentication failure","",Not Executed,High,Major,Negative,QA,authentication;regression

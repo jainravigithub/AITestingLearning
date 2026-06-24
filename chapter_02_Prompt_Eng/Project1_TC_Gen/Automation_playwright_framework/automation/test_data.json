@@ -1,0 +1,50 @@
+{
+  "auth_credentials": {
+    "valid": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "invalid": {
+      "username": "invaliduser",
+      "password": "wrongpass"
+    }
+  },
+  "bookings": {
+    "valid_booking_1": {
+      "firstname": "Jim",
+      "lastname": "Brown",
+      "totalprice": 111,
+      "depositpaid": true,
+      "checkin": "2025-09-01",
+      "checkout": "2025-09-10",
+      "additionalneeds": "Breakfast"
+    },
+    "valid_booking_2": {
+      "firstname": "Sally",
+      "lastname": "Smith",
+      "totalprice": 222,
+      "depositpaid": false,
+      "checkin": "2025-10-01",
+      "checkout": "2025-10-05",
+      "additionalneeds": "Late checkout"
+    },
+    "invalid_booking_missing_firstname": {
+      "lastname": "Brown",
+      "totalprice": 111,
+      "depositpaid": true,
+      "checkin": "2025-09-01",
+      "checkout": "2025-09-10",
+      "additionalneeds": "Breakfast"
+    },
+    "invalid_booking_invalid_totalprice_type": {
+      "firstname": "Jim",
+      "lastname": "Brown",
+      "totalprice": "one hundred",
+      "depositpaid": true,
+      "checkin": "2025-09-01",
+      "checkout": "2025-09-10",
+      "additionalneeds": "Breakfast"
+    }
+  },
+  "invalid_booking_id": 999999
+}
